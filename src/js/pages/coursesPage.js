@@ -1,0 +1,3 @@
+import {t} from "../i18n/i18n.js";
+import {courses,stats} from "../services/taskService.js";
+export function coursesPage(tasks){return `<div class="page-heading"><h1>${t("courses")}</h1></div><div class="course-grid">${courses.map((id,i)=>{const s=stats(tasks.filter(x=>x.course===id));return `<article class="panel course"><span class="course-icon">${["WEB","QA","DB","PM"][i]}</span><h2>${t(id)}</h2><p>${t("done")} <strong>${s.done} / ${s.total}</strong></p><progress value="${s.percent}" max="100"></progress><a class="secondary button" href="#/tasks?course=${id}">${t("tasks")}</a></article>`;}).join("")}</div>`;}
