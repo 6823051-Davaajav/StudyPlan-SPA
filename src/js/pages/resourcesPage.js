@@ -1,3 +1,4 @@
+import { selectResources } from "../services/planningService.js";
 import { t, lang } from "../i18n/i18n.js";
 import { esc } from "../components/ui.js";
 import { courses } from "../services/taskService.js";
@@ -25,6 +26,7 @@ export function resourcesPage(tasks, filters, state) {
                 <select id="resourceCourse" aria-label="${t("course")}"><option value="all">${t("allCourses")}</option>${options(courses)}</select>
                 <select id="resourceType" aria-label="${t("resourceType")}"><option value="all">${t("allStatus")}</option>${options(["guide", "practice"])}</select>
             </div>
+            ${state.selectedIds !== null ? `<div class="selection-notice">${t("selectedOnly")} <a href="#/resources">${t("clear")}</a></div>` : ""}
             <span id="resourceCount" role="status" class="muted"></span>
         </section>
         <div id="resourceResults" class="resource-grid">${resourceCards(state.resources)}</div>`;
@@ -32,7 +34,7 @@ export function resourcesPage(tasks, filters, state) {
 
 export function bindResources(state) {
     const update = () => {
-        const items = filterResources(state.resources,
+        const items = filterResources(selectResources(state.resources,state.selectedIds),
             document.getElementById("resourceQuery").value,
             document.getElementById("resourceCourse").value,
             document.getElementById("resourceType").value);

@@ -1,0 +1,16 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {selectResources,selectionFromParams,selectionHash,buildPlan} from "../src/js/services/planningService.js";
+const items=[{id:"web1",course:"web",minutes:45,sessions:2},{id:"web2",course:"web",minutes:30,sessions:1},{id:"qa1",course:"testing",minutes:60,sessions:1}];
+test("selected IDs from route",()=>assert.deepEqual(selectionFromParams(new URLSearchParams("ids=web1,qa1,web1")),["web1","qa1"]));
+test("missing and empty IDs differ",()=>{assert.equal(selectionFromParams(new URLSearchParams()),null);assert.deepEqual(selectionFromParams(new URLSearchParams("ids=")),[]);});
+test("selection excludes unknown IDs",()=>assert.deepEqual(selectResources(items,["qa1","bad"]),[items[2]]));
+test("selection route URL",()=>assert.equal(selectionHash("planner",["web1","qa1"]),"#/planner?ids=web1%2Cqa1"));
+test("repeated sessions total",()=>{const p=buildPlan(items,5,40);assert.equal(p.total,180);assert.equal(p.hours,3);assert.equal(p.daily,36);});
+test("course breakdown",()=>assert.deepEqual(buildPlan(items,5,40).byCourse,{web:120,testing:60}));
+test("budget available",()=>{const p=buildPlan(items,5,40);assert.equal(p.capacity,200);assert.equal(p.difference,20);});
+test("budget shortage",()=>{const p=buildPlan(items,3,40);assert.equal(p.difference,-60);assert.equal(p.requiredDays,5);});
+test("empty plan",()=>assert.equal(buildPlan([],5,40).requiredDays,0));
+test("invalid budget",()=>assert.throws(()=>buildPlan(items,5,0),RangeError));
+test("invalid sessions",()=>assert.throws(()=>buildPlan([{...items[0],sessions:0}],5,40),RangeError));
+test("invalid minutes",()=>assert.throws(()=>buildPlan([{...items[0],minutes:-1}],5,40),RangeError));
