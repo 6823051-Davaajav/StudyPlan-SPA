@@ -1,0 +1,15 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { filterResources, studyTime } from "../src/js/services/resourceService.js";
+const items=JSON.parse(readFileSync(new URL("../src/data/resources.json",import.meta.url)));
+test("resource search MN",()=>assert.equal(filterResources(items,"диаграмм").length,1));
+test("resource search EN",()=>assert.equal(filterResources(items,"unit tests").length,1));
+test("resource course filter",()=>assert.equal(filterResources(items,"","testing").length,2));
+test("resource type + course",()=>assert.equal(filterResources(items,"","web","guide").length,1));
+test("empty search",()=>assert.equal(filterResources(items,"does-not-exist").length,0));
+test("study plan total",()=>assert.deepEqual(studyTime(items,5),{total:235,hours:235/60,daily:47,count:6}));
+test("study plan rounding",()=>assert.equal(studyTime([items[0]],2).daily,23));
+test("no resources selected",()=>assert.deepEqual(studyTime([],3),{total:0,hours:0,daily:0,count:0}));
+test("invalid days",()=>assert.throws(()=>studyTime(items,0),RangeError));
+test("invalid minutes",()=>assert.throws(()=>studyTime([{minutes:-1}],1),RangeError));

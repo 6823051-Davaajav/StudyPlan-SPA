@@ -1,0 +1,14 @@
+[
+  {"id":"web1","course":"web","type":"guide","title":{"mn":"JavaScript модуль ба маршрут","en":"JavaScript modules and routing"},
+  "desc":{"mn":"import/export, hashchange, DOM дүрслэл","en":"import/export, hashchange and rendering"},"minutes":45},
+  {"id":"web2","course":"web","type":"practice","title":{"mn":"JSON өгөгдөл унших","en":"Reading JSON data"},
+  "desc":{"mn":"fetch, async/await, алдаа боловсруулах","en":"fetch, async/await and error handling"},"minutes":30},
+  {"id":"qa1","course":"testing","type":"practice","title":{"mn":"Нэгж тест боловсруулах","en":"Writing unit tests"},
+  "desc":{"mn":"Оролт, хүлээгдэх үр дүн, assertion","en":"Inputs, expected outputs and assertions"},"minutes":60},
+  {"id":"db1","course":"db","type":"guide","title":{"mn":"ER диаграмм ба холбоос","en":"ER diagrams and relationships"},
+  "desc":{"mn":"Entity, primary key, foreign key","en":"Entities, primary keys and foreign keys"},"minutes":40},
+  {"id":"pm1","course":"pm","type":"guide","title":{"mn":"WBS ба ажлын төлөвлөгөө","en":"WBS and project planning"},
+  "desc":{"mn":"Ажлыг задлах, хугацаа төлөвлөх","en":"Work breakdown and scheduling"},"minutes":35},
+  {"id":"qa2","course":"testing","type":"practice","title":{"mn":"Хилийн утгын тест","en":"Boundary value testing"},
+  "desc":{"mn":"Хамгийн бага, их болон завсрын утга","en":"Minimum, maximum and boundary inputs"},"minutes":25}
+]

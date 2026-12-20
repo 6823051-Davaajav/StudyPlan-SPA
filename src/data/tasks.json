@@ -1,7 +1,7 @@
 [
- {"id":"1","title":"SPA төслийн тайлан","course":"web","due":"2026-11-22","priority":"high","done":false},
- {"id":"2","title":"Тестийн үр дүн нэгтгэх","course":"testing","due":"2026-11-23","priority":"medium","done":false},
- {"id":"3","title":"Өгөгдлийн сангийн ER диаграмм","course":"db","due":"2026-11-24","priority":"high","done":false},
- {"id":"4","title":"Төслийн ажлын төлөвлөгөө","course":"pm","due":"2026-11-19","priority":"medium","done":true},
- {"id":"5","title":"JavaScript модуль давтах","course":"web","due":"2026-11-20","priority":"low","done":true}
+ {"id":"1","title":"SPA төслийн тайлан","course":"web","due":"2026-12-22","priority":"high","done":false},
+ {"id":"2","title":"Тестийн үр дүн нэгтгэх","course":"testing","due":"2026-12-23","priority":"medium","done":false},
+ {"id":"3","title":"Өгөгдлийн сангийн ER диаграмм","course":"db","due":"2026-12-24","priority":"high","done":false},
+ {"id":"4","title":"Төслийн ажлын төлөвлөгөө","course":"pm","due":"2026-12-19","priority":"medium","done":true},
+ {"id":"5","title":"JavaScript модуль давтах","course":"web","due":"2026-12-20","priority":"low","done":true}
 ]
